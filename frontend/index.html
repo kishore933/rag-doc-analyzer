@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f6;--panel:#fff;--ink:#1b2430;--muted:#66727f;--line:#dde2e8;--accent:#0e7c86;--mark:#ffe27a;--bubble:#e6eef0}
+@media (prefers-color-scheme:dark){:root{--bg:#12161b;--panel:#1a2027;--ink:#e6ebf0;--muted:#8b97a4;--line:#2a323b;--accent:#4fc3cd;--mark:#6b5a12;--bubble:#1f2a2e}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 "Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:320px 1fr}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+h1{font:600 20px "Source Serif 4",serif;margin:0}
+.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+#drop{border:1.5px dashed var(--line);border-radius:10px;padding:22px 14px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+#drop.over,#drop:hover,#drop:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+#docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#docs li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+#docs span:last-child{color:var(--muted);white-space:nowrap}
+#status{font-size:13px;color:var(--muted);min-height:20px}
+input[type=password]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit}
+main{display:flex;flex-direction:column;height:100vh;min-width:0}
+#chat{flex:1;overflow:auto;padding:28px min(6vw,64px);display:flex;flex-direction:column;gap:18px}
+.msg{max-width:70ch}
+.user{align-self:flex-end;background:var(--bubble);padding:10px 14px;border-radius:12px}
+.bot{font:17px/1.65 "Source Serif 4",serif}
+.bot sup{background:var(--mark);padding:0 4px;border-radius:3px;font:600 11px "Public Sans",sans-serif}
+.err{color:#c0392b}
+details{margin-top:10px;font:13px/1.5 "Public Sans",sans-serif;color:var(--muted)}
+summary{cursor:pointer}
+.src{border-left:3px solid var(--mark);padding:4px 10px;margin:8px 0}
+.src b{color:var(--ink)}
+form{display:flex;gap:10px;padding:16px min(6vw,64px) 22px;border-top:1px solid var(--line);background:var(--panel)}
+textarea{flex:1;resize:none;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;max-height:140px}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:0 20px;font:600 14px inherit;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#08242a}}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty{color:var(--muted);margin:auto;text-align:center;max-width:36ch}
+@media (max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{border-right:0;border-bottom:1px solid var(--line)}main{height:auto;min-height:70vh}}
+</style>
+</head>
+<body>
+<aside>
+  <div><h1>Document Analyst</h1><p class="sub">Ask questions about your files. Answers cite the passages they came from.</p></div>
+  <div id="drop" tabindex="0" role="button">Drop PDF, DOCX, TXT, MD or CSV files here, or click to browse</div>
+  <input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden>
+  <div id="status" role="status"></div>
+  <ul id="docs"></ul>
+  <input id="pw" type="password" placeholder="Access password (if set)" autocomplete="off" hidden>
+</aside>
+<main>
+  <div id="chat"><p class="empty">Add a document, then ask something like “What are the key obligations in this contract?”</p></div>
+  <form id="form">
+    <textarea id="q" rows="1" placeholder="Ask about your documents" disabled></textarea>
+    <button id="send" disabled>Ask</button>
+  </form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
